@@ -19,6 +19,11 @@ stonecutter.replacements {
         replace('GuiGraphicsExtractor', 'GuiGraphics')
         replace('graphics.text(', 'graphics.drawString(')
     }
+    string(stonecutter.eval(minecraftVersion, '<26.4')) {
+        replace('client.gui.GuiPipeline', 'client.renderer.RenderPipelines')
+        replace('GuiPipeline.TEXTURED', 'RenderPipelines.GUI_TEXTURED')
+        replace(' graphics) {', ' graphics, net.minecraft.client.DeltaTracker deltaTracker) {')
+    }
 }
 
 loom {
@@ -39,9 +44,9 @@ dependencies {
 }
 
 tasks.withType(ProcessResources).configureEach {
-    inputs.properties(version: project.version, minecraft: minecraftVersion, java: javaVersion)
+    inputs.properties(version: project.version, minecraft: minecraftVersion, java: javaVersion, loader: loader_version)
     filesMatching('fabric.mod.json') {
-        expand(version: project.version, minecraft: minecraftVersion, java: javaVersion)
+        expand(version: project.version, minecraft: minecraftVersion, java: javaVersion, loader: loader_version)
     }
     filesMatching('*.mixins.json') { expand(java: javaVersion) }
 }

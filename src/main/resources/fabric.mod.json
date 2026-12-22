@@ -15,7 +15,7 @@
   "entrypoints": { "client": ["spyglassscroll.SpyglassScroll"] },
   "mixins": [{ "config": "spyglass-scroll.client.mixins.json", "environment": "client" }],
   "depends": {
-    "fabricloader": ">=0.19.5",
+    "fabricloader": ">=${loader}",
     "fabric-api": "*",
     "minecraft": "${minecraft}",
     "java": ">=${java}"
